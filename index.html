@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Glowmi</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+<script>
+  // Vercel proxy → VPS. Менять не нужно.
+  window.GLOWMI_API_URL = "/api/proxy";
+  window.GLOWMI_BOT     = "GlowmiBot"; // ← замени на имя своего бота
+</script>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- PACK MODAL -->
+<div class="pack-modal" id="pack-modal">
+  <div id="pack-egg" class="pack-egg">🥚</div>
+  <div id="pack-reveal" style="display:none"></div>
+</div>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="page-header">
+    <div class="page-title">✨ Glowmi</div>
+    <div class="balance-chip balance-glows">⚡ —</div>
+  </div>
+  <div id="home-content" style="padding-top:12px"></div>
+</div>
+
+<!-- CHAT -->
+<div class="page" id="page-chat">
+  <div class="page-header">
+    <div class="page-title" id="chat-page-title">💬 Chat</div>
+  </div>
+  <div id="chat-content" style="padding-top:12px"></div>
+</div>
+
+<!-- SHOP -->
+<div class="page" id="page-shop">
+  <div class="page-header">
+    <div class="page-title">🛒 Shop</div>
+    <div class="balance-chip balance-glows">⚡ —</div>
+  </div>
+  <div id="shop-content" style="padding-top:12px"></div>
+</div>
+
+<!-- ACHIEVEMENTS -->
+<div class="page" id="page-achievements">
+  <div class="page-header">
+    <div class="page-title">🏆 Achievements</div>
+  </div>
+  <div id="achievements-content" style="padding-top:12px"></div>
+</div>
+
+<!-- PROFILE -->
+<div class="page" id="page-profile">
+  <div class="page-header">
+    <div class="page-title">👤 Profile</div>
+  </div>
+  <div id="profile-content" style="padding-top:12px"></div>
+</div>
+
+<!-- TABS -->
+<nav class="tabs">
+  <button class="tab active" onclick="switchTab('home',this)">
+    <span class="tab-icon">🏠</span>
+    <span id="tl-home">Home</span>
+  </button>
+  <button class="tab" onclick="switchTab('chat',this)">
+    <span class="tab-icon">💬</span>
+    <span id="tl-chat">Chat</span>
+  </button>
+  <button class="tab" onclick="switchTab('shop',this)">
+    <span class="tab-icon">🛒</span>
+    <span id="tl-shop">Shop</span>
+  </button>
+  <button class="tab" onclick="switchTab('achievements',this)">
+    <span class="tab-icon">🏆</span>
+    <span id="tl-ach">Awards</span>
+  </button>
+  <button class="tab" onclick="switchTab('profile',this)">
+    <span class="tab-icon">👤</span>
+    <span id="tl-profile">Profile</span>
+  </button>
+</nav>
+
+<script src="js/onboarding.js"></script>
+<script src="js/merge.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/roulette.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.getElementById("tl-home").textContent    = L("nav_home");
+  document.getElementById("tl-chat").textContent    = LC("nav_chat");
+  document.getElementById("tl-shop").textContent    = L("nav_shop");
+  document.getElementById("tl-ach").textContent     = L("nav_achievements");
+  document.getElementById("tl-profile").textContent = L("nav_profile");
+</script>
+</body>
+</html>

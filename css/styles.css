@@ -1,0 +1,1301 @@
+/* =============================================
+   GLOWMI — Design System
+   ============================================= */
+
+/* --- Variables --- */
+:root {
+  --bg:          #0a0a14;
+  --bg2:         #10101e;
+  --card:        #16162a;
+  --card2:       #1e1e38;
+  --border:      #2a2a4a;
+  --border-glow: #5b21b6;
+
+  --accent:      #7c3aed;
+  --accent2:     #9333ea;
+  --accent3:     #a855f7;
+  --glow:        #c084fc;
+  --glow-soft:   rgba(192,132,252,0.15);
+
+  --text:        #f1f0ff;
+  --text2:       #a89fc0;
+  --muted:       #5a5a7a;
+
+  /* Rarities */
+  --junk:        #6b7280;
+  --common:      #94a3b8;
+  --rare:        #3b82f6;
+  --epic:        #a855f7;
+  --legendary:   #f59e0b;
+  --mythic:      #ef4444;
+
+  --junk-bg:      rgba(107,114,128,0.15);
+  --common-bg:    rgba(148,163,184,0.15);
+  --rare-bg:      rgba(59,130,246,0.15);
+  --epic-bg:      rgba(168,85,247,0.15);
+  --legendary-bg: rgba(245,158,11,0.15);
+  --mythic-bg:    rgba(239,68,68,0.15);
+
+  /* Stats */
+  --hunger-color:    #f97316;
+  --happiness-color: #ec4899;
+  --health-color:    #10b981;
+
+  /* Spacing */
+  --r-sm:  10px;
+  --r-md:  16px;
+  --r-lg:  20px;
+  --r-xl:  24px;
+  --r-2xl: 32px;
+
+  /* Shadows */
+  --shadow-glow: 0 0 20px rgba(124,58,237,0.3);
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.4);
+}
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { cursor: pointer; font-family: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* =============================================
+   LAYOUT
+   ============================================= */
+
+.page {
+  display: none;
+  padding: 0 16px 90px;
+  min-height: 100vh;
+  animation: fadeIn 0.2s ease;
+}
+
+.page.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  padding: 14px 0 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  margin: 0 -16px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.section { margin-bottom: 24px; }
+
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* =============================================
+   TABS
+   ============================================= */
+
+.tabs {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--card);
+  display: flex;
+  border-top: 1px solid var(--border);
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px 8px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  gap: 4px;
+  transition: color 0.2s;
+  border: none;
+  background: none;
+  position: relative;
+}
+
+.tab.active { color: var(--glow); }
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 20%; right: 20%;
+  height: 2px;
+  background: var(--glow);
+  border-radius: 0 0 2px 2px;
+}
+
+.tab-icon { font-size: 22px; line-height: 1; }
+
+/* =============================================
+   CARDS
+   ============================================= */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 20px;
+}
+
+.card-glow {
+  background: linear-gradient(135deg, var(--card), var(--card2));
+  border: 1px solid var(--border-glow);
+  border-radius: var(--r-xl);
+  padding: 20px;
+  box-shadow: var(--shadow-glow);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(124,58,237,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 13px 20px;
+  border-radius: var(--r-md);
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.1s, opacity 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.4; pointer-events: none; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(124,58,237,0.4);
+}
+
+.btn-primary:hover { box-shadow: 0 4px 24px rgba(124,58,237,0.6); }
+
+.btn-secondary {
+  background: var(--card2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--glow);
+  border: 1px solid var(--border-glow);
+}
+
+.btn-danger {
+  background: rgba(239,68,68,0.15);
+  color: #ef4444;
+  border: 1px solid rgba(239,68,68,0.3);
+}
+
+.btn-mythic {
+  background: linear-gradient(135deg, #7f1d1d, #991b1b);
+  color: #fca5a5;
+  border: 1px solid rgba(239,68,68,0.5);
+  box-shadow: 0 4px 16px rgba(239,68,68,0.3);
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-row .btn { flex: 1; }
+
+/* =============================================
+   BALANCE CHIP
+   ============================================= */
+
+.balance-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card2);
+  border: 1px solid var(--border-glow);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--glow);
+}
+
+/* =============================================
+   RARITY SYSTEM
+   ============================================= */
+
+.rarity-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.rarity-junk      { background: var(--junk-bg);      color: var(--junk); }
+.rarity-common    { background: var(--common-bg);    color: var(--common); }
+.rarity-rare      { background: var(--rare-bg);      color: var(--rare); }
+.rarity-epic      { background: var(--epic-bg);      color: var(--epic); }
+.rarity-legendary { background: var(--legendary-bg); color: var(--legendary); }
+.rarity-mythic    { background: var(--mythic-bg);    color: var(--mythic);
+                    box-shadow: 0 0 10px rgba(239,68,68,0.3); }
+
+/* =============================================
+   PET DISPLAY
+   ============================================= */
+
+.pet-hero {
+  text-align: center;
+  padding: 20px 0 10px;
+}
+
+.pet-emoji-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.pet-emoji {
+  font-size: 88px;
+  display: block;
+  animation: petFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(192,132,252,0.4));
+}
+
+.pet-emoji.sick    { animation: petShake 0.5s ease-in-out infinite; filter: drop-shadow(0 0 20px rgba(239,68,68,0.4)); }
+.pet-emoji.hungry  { animation: petFloat 1.5s ease-in-out infinite; }
+.pet-emoji.dead    { filter: grayscale(1) opacity(0.5); animation: none; }
+
+@keyframes petFloat {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50%       { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes petShake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-4px); }
+  75%       { transform: translateX(4px); }
+}
+
+.pet-name-display {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  letter-spacing: -0.3px;
+}
+
+.pet-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pet-level {
+  background: var(--accent);
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pet-age {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* =============================================
+   STAT BARS
+   ============================================= */
+
+.stats { display: flex; flex-direction: column; gap: 10px; }
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-icon { font-size: 16px; flex-shrink: 0; width: 20px; text-align: center; }
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text2);
+  width: 76px;
+  flex-shrink: 0;
+}
+
+.stat-bar {
+  flex: 1;
+  height: 7px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.stat-hunger   .stat-fill { background: linear-gradient(90deg, #ea580c, #fb923c); }
+.stat-happiness .stat-fill { background: linear-gradient(90deg, #db2777, #f472b6); }
+.stat-health   .stat-fill { background: linear-gradient(90deg, #059669, #34d399); }
+
+.stat-fill.low { background: linear-gradient(90deg, #dc2626, #ef4444) !important; }
+
+.stat-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  width: 28px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* =============================================
+   STATUS BANNER
+   ============================================= */
+
+.status-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+  font-size: 14px;
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.status-ok      { background: rgba(16,185,129,0.1); color: #34d399; border: 1px solid rgba(16,185,129,0.2); }
+.status-warning { background: rgba(249,115,22,0.1); color: #fb923c; border: 1px solid rgba(249,115,22,0.2); }
+.status-danger  { background: rgba(239,68,68,0.1);  color: #f87171; border: 1px solid rgba(239,68,68,0.2); }
+.status-dead    { background: rgba(107,114,128,0.1); color: var(--muted); border: 1px solid var(--border); }
+
+/* =============================================
+   SHOP
+   ============================================= */
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.shop-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.1s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.shop-item:active { transform: scale(0.97); }
+.shop-item:hover  { border-color: var(--border-glow); }
+
+.shop-item.legendary-item {
+  border-color: rgba(245,158,11,0.4);
+  box-shadow: 0 0 20px rgba(245,158,11,0.1);
+}
+
+.shop-item.mythic-item {
+  border-color: rgba(239,68,68,0.5);
+  box-shadow: 0 0 20px rgba(239,68,68,0.15);
+}
+
+.shop-item-emoji { font-size: 38px; margin-bottom: 8px; display: block; }
+.shop-item-name  { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.shop-item-desc  { font-size: 11px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
+
+.shop-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--glow-soft);
+  color: var(--glow);
+}
+
+.shop-price.price-legendary { background: rgba(245,158,11,0.15); color: var(--legendary); }
+.shop-price.price-mythic    { background: rgba(239,68,68,0.15);  color: var(--mythic); }
+
+/* =============================================
+   ACHIEVEMENTS
+   ============================================= */
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.achievement-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  text-align: center;
+  transition: border-color 0.2s;
+}
+
+.achievement-item.unlocked {
+  border-color: var(--border-glow);
+  background: linear-gradient(135deg, var(--card), var(--card2));
+}
+
+.achievement-item.unlocked .ach-icon { filter: none; }
+.achievement-item.unlocked .ach-name { color: var(--text); }
+
+.ach-icon { font-size: 28px; filter: grayscale(1) opacity(0.3); transition: filter 0.3s; }
+.ach-name { font-size: 9px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+
+/* =============================================
+   PACK OPENING ANIMATION
+   ============================================= */
+
+.pack-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.pack-modal.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.pack-egg {
+  font-size: 100px;
+  animation: eggShake 0.5s ease-in-out infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes eggShake {
+  0%, 100% { transform: rotate(-8deg) scale(1); }
+  50%       { transform: rotate(8deg) scale(1.05); }
+}
+
+.pack-reveal {
+  text-align: center;
+  animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.3); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.pack-reveal-emoji {
+  font-size: 100px;
+  display: block;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 30px rgba(192,132,252,0.8));
+}
+
+.pack-reveal-name { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+
+/* =============================================
+   PROFILE
+   ============================================= */
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.profile-stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 14px;
+  text-align: center;
+}
+
+.profile-stat-value { font-size: 22px; font-weight: 800; color: var(--glow); }
+.profile-stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.info-row:last-child { border-bottom: none; }
+.info-label { color: var(--text2); }
+.info-value { font-weight: 600; }
+
+/* =============================================
+   REFERRAL
+   ============================================= */
+
+.ref-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  word-break: break-all;
+  margin-bottom: 10px;
+  font-family: monospace;
+}
+
+/* =============================================
+   TOAST
+   ============================================= */
+
+.toast {
+  position: fixed;
+  bottom: 88px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: var(--card2);
+  border: 1px solid var(--border-glow);
+  color: var(--text);
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  transition: all 0.25s ease;
+  z-index: 300;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--shadow-glow);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* =============================================
+   LOADING
+   ============================================= */
+
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 60px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.loader-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* =============================================
+   MISC
+   ============================================= */
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 16px 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+}
+
+.empty-state-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
+.empty-state-text { font-size: 14px; }
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.tag-new { background: rgba(16,185,129,0.15); color: #34d399; }
+.tag-hot { background: rgba(239,68,68,0.15);  color: #f87171; }
+
+/* =============================================
+   PACK OPENING — CS:GO STYLE ROULETTE
+   ============================================= */
+
+.roulette-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.roulette-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Заголовок */
+.roulette-title {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+/* Контейнер рулетки */
+.roulette-container {
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+  overflow: hidden;
+  border-top: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  height: 140px;
+}
+
+/* Центральная метка */
+.roulette-marker {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, transparent, var(--glow), transparent);
+  transform: translateX(-50%);
+  z-index: 10;
+  box-shadow: 0 0 12px var(--glow);
+}
+
+.roulette-marker::before,
+.roulette-marker::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+}
+
+.roulette-marker::before {
+  top: 0;
+  border-top: 10px solid var(--glow);
+}
+
+.roulette-marker::after {
+  bottom: 0;
+  border-bottom: 10px solid var(--glow);
+}
+
+/* Лента с карточками */
+.roulette-track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  will-change: transform;
+  transition: none;
+  padding: 0 50%;
+  gap: 6px;
+}
+
+.roulette-track.spinning {
+  transition: transform var(--spin-duration, 4s) cubic-bezier(0.12, 0.8, 0.3, 1);
+}
+
+/* Карточка в рулетке */
+.roulette-card {
+  flex-shrink: 0;
+  width: 110px;
+  height: 110px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 2px solid var(--border);
+  background: var(--card);
+  transition: transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.roulette-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.03), transparent);
+  pointer-events: none;
+}
+
+/* Редкости карточек в рулетке */
+.roulette-card.r-junk      { border-color: var(--junk);      background: linear-gradient(135deg, var(--card), #1a1a20); }
+.roulette-card.r-common    { border-color: var(--common);    background: linear-gradient(135deg, var(--card), #1a2030); }
+.roulette-card.r-rare      { border-color: var(--rare);      background: linear-gradient(135deg, var(--card), #101830); box-shadow: 0 0 15px rgba(59,130,246,0.2); }
+.roulette-card.r-epic      { border-color: var(--epic);      background: linear-gradient(135deg, var(--card), #1a0f30); box-shadow: 0 0 15px rgba(168,85,247,0.2); }
+.roulette-card.r-legendary { border-color: var(--legendary); background: linear-gradient(135deg, var(--card), #251500); box-shadow: 0 0 20px rgba(245,158,11,0.25); }
+.roulette-card.r-mythic    { border-color: var(--mythic);    background: linear-gradient(135deg, var(--card), #250000); box-shadow: 0 0 25px rgba(239,68,68,0.3); }
+
+/* Победная карточка */
+.roulette-card.winner {
+  transform: scale(1.08);
+  z-index: 5;
+}
+
+.roulette-card .rc-emoji  { font-size: 40px; line-height: 1; }
+.roulette-card .rc-rarity {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* Боковые затухания */
+.roulette-fade-left,
+.roulette-fade-right {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 80px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.roulette-fade-left  { left: 0;  background: linear-gradient(90deg,  rgba(0,0,0,0.9), transparent); }
+.roulette-fade-right { right: 0; background: linear-gradient(270deg, rgba(0,0,0,0.9), transparent); }
+
+/* Результат после рулетки */
+.roulette-result {
+  margin-top: 32px;
+  text-align: center;
+  animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.roulette-result-emoji {
+  font-size: 72px;
+  display: block;
+  filter: drop-shadow(0 0 24px rgba(192,132,252,0.7));
+}
+
+.roulette-result-name {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.roulette-result-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.roulette-result-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 280px;
+  margin-top: 8px;
+}
+
+/* Счётчик паков / подготовка */
+.roulette-pack-info {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Анимация вспышки при победе */
+@keyframes flashWin {
+  0%   { background: rgba(255,255,255,0); }
+  15%  { background: rgba(255,255,255,0.08); }
+  100% { background: rgba(0,0,0,0.95); }
+}
+
+.roulette-overlay.flash {
+  animation: flashWin 0.6s ease forwards;
+}
+
+/* Конфетти точки (победа Legendary/Mythic) */
+.confetti-dot {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 600;
+  animation: confettiFall var(--dur) linear forwards;
+}
+
+@keyframes confettiFall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh)  rotate(720deg); opacity: 0; }
+}
+
+/* =============================================
+   LEGENDARY / MYTHIC — ЧАСТИЦЫ И СВЕЧЕНИЕ
+   ============================================= */
+
+/* Обёртка питомца с частицами */
+.pet-aura-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+/* Пульсирующий фон-ореол */
+.pet-aura {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pet-aura.aura-epic {
+  background: radial-gradient(circle, rgba(168,85,247,0.18) 0%, transparent 70%);
+  animation: auraPulse 3s ease-in-out infinite;
+}
+
+.pet-aura.aura-legendary {
+  background: radial-gradient(circle, rgba(245,158,11,0.22) 0%, transparent 70%);
+  animation: auraPulse 2.5s ease-in-out infinite;
+}
+
+.pet-aura.aura-mythic {
+  background: radial-gradient(circle, rgba(239,68,68,0.28) 0%, transparent 70%);
+  animation: auraPulse 2s ease-in-out infinite;
+}
+
+@keyframes auraPulse {
+  0%, 100% { transform: scale(1);    opacity: 0.7; }
+  50%       { transform: scale(1.15); opacity: 1;   }
+}
+
+/* Кольцо вокруг питомца */
+.pet-ring {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  border: 2px solid transparent;
+}
+
+.pet-ring.ring-legendary {
+  border-color: rgba(245,158,11,0.5);
+  box-shadow: 0 0 20px rgba(245,158,11,0.3), inset 0 0 20px rgba(245,158,11,0.1);
+  animation: ringRotate 8s linear infinite;
+}
+
+.pet-ring.ring-mythic {
+  border-color: rgba(239,68,68,0.6);
+  box-shadow: 0 0 30px rgba(239,68,68,0.4), inset 0 0 30px rgba(239,68,68,0.15);
+  animation: ringRotate 5s linear infinite;
+}
+
+.pet-ring.ring-epic {
+  border-color: rgba(168,85,247,0.4);
+  box-shadow: 0 0 16px rgba(168,85,247,0.25);
+  animation: ringRotate 10s linear infinite;
+}
+
+@keyframes ringRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Частицы — точки летящие вверх */
+.particle-field {
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particleFloat var(--dur) ease-in infinite;
+  animation-delay: var(--delay);
+  opacity: 0;
+}
+
+/* Легендарные — золотые частицы */
+.particle.p-legendary {
+  background: radial-gradient(circle, #fde68a, #f59e0b);
+  box-shadow: 0 0 4px #f59e0b;
+}
+
+/* Мифические — красные частицы */
+.particle.p-mythic {
+  background: radial-gradient(circle, #fca5a5, #ef4444);
+  box-shadow: 0 0 6px #ef4444;
+}
+
+/* Эпические — фиолетовые */
+.particle.p-epic {
+  background: radial-gradient(circle, #e9d5ff, #a855f7);
+  box-shadow: 0 0 4px #a855f7;
+}
+
+@keyframes particleFloat {
+  0%   { transform: translateY(0)    translateX(0)   scale(1);   opacity: 0; }
+  10%  { opacity: 1; }
+  80%  { opacity: 0.6; }
+  100% { transform: translateY(-80px) translateX(var(--dx)) scale(0.3); opacity: 0; }
+}
+
+/* Мифический — искры */
+.spark {
+  position: absolute;
+  width: 2px;
+  height: 8px;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: sparkFly var(--dur) ease-out infinite;
+  animation-delay: var(--delay);
+  opacity: 0;
+  transform-origin: center bottom;
+}
+
+.spark.s-mythic {
+  background: linear-gradient(180deg, #fff, #ef4444);
+  box-shadow: 0 0 4px #ef4444;
+}
+
+.spark.s-legendary {
+  background: linear-gradient(180deg, #fff, #f59e0b);
+  box-shadow: 0 0 4px #f59e0b;
+}
+
+@keyframes sparkFly {
+  0%   { transform: rotate(var(--angle)) translateY(0)    scale(1);   opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: rotate(var(--angle)) translateY(-60px) scale(0.2); opacity: 0; }
+}
+
+/* Питомец поверх эффектов */
+.pet-emoji-inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* Усиленный дроп-шэдоу для редких */
+.pet-emoji.legendary-pet {
+  filter: drop-shadow(0 0 16px rgba(245,158,11,0.7));
+}
+
+.pet-emoji.mythic-pet {
+  filter: drop-shadow(0 0 24px rgba(239,68,68,0.8));
+  animation: petFloat 3s ease-in-out infinite, mythicPulse 1.5s ease-in-out infinite;
+}
+
+.pet-emoji.epic-pet {
+  filter: drop-shadow(0 0 12px rgba(168,85,247,0.6));
+}
+
+@keyframes mythicPulse {
+  0%, 100% { filter: drop-shadow(0 0 20px rgba(239,68,68,0.7)); }
+  50%       { filter: drop-shadow(0 0 40px rgba(239,68,68,1));   }
+}
+
+/* =============================================
+   MERGE ROULETTE — CS:GO STYLE
+   ============================================= */
+
+.merge-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.97);
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.merge-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.merge-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+/* Две карточки питомцев */
+.merge-pets {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.merge-pet-card {
+  width: 120px;
+  height: 120px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  font-size: 36px;
+  position: relative;
+  overflow: hidden;
+}
+
+.merge-pet-card.dying {
+  animation: petDie 0.8s ease forwards;
+}
+
+@keyframes petDie {
+  0%   { transform: scale(1);   opacity: 1;   filter: none; }
+  50%  { transform: scale(1.2); opacity: 0.5; filter: grayscale(0.5) blur(1px); }
+  100% { transform: scale(0.3); opacity: 0;   filter: grayscale(1) blur(4px); }
+}
+
+.merge-pet-card.merging {
+  animation: petMerge 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes petMerge {
+  from { transform: scale(1) rotate(-3deg); }
+  to   { transform: scale(1.05) rotate(3deg); }
+}
+
+.merge-plus {
+  font-size: 32px;
+  color: var(--muted);
+  animation: plusPulse 0.8s ease-in-out infinite;
+}
+
+@keyframes plusPulse {
+  0%, 100% { transform: scale(1);    opacity: 0.5; }
+  50%       { transform: scale(1.3); opacity: 1; }
+}
+
+/* Шкала шанса */
+.merge-chance-wrap {
+  width: 100%;
+  max-width: 340px;
+  margin-bottom: 24px;
+}
+
+.merge-chance-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.merge-chance-bar {
+  height: 12px;
+  background: rgba(239,68,68,0.2);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(239,68,68,0.3);
+  position: relative;
+}
+
+.merge-chance-fill {
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981);
+  transition: none;
+}
+
+/* Стрелка рулетки */
+.merge-needle {
+  position: absolute;
+  top: -6px;
+  width: 3px;
+  height: 24px;
+  background: white;
+  border-radius: 2px;
+  box-shadow: 0 0 8px white;
+  transform: translateX(-50%);
+  transition: left 3s cubic-bezier(0.12, 0.8, 0.3, 1);
+}
+
+.merge-needle::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid white;
+}
+
+/* Зоны успех/провал */
+.merge-zones {
+  display: flex;
+  width: 100%;
+  max-width: 340px;
+  font-size: 10px;
+  justify-content: space-between;
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+/* Результат */
+.merge-result {
+  text-align: center;
+  animation: popIn 0.6s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.merge-result-icon {
+  font-size: 80px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.merge-result.success .merge-result-icon {
+  filter: drop-shadow(0 0 30px var(--legendary));
+  animation: petFloat 2s ease-in-out infinite;
+}
+
+.merge-result.fail .merge-result-icon {
+  filter: grayscale(1) opacity(0.5);
+  animation: none;
+}
+
+.merge-result-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.merge-result.success .merge-result-title { color: #34d399; }
+.merge-result.fail    .merge-result-title { color: #ef4444; }
+
+/* Огонь при провале */
+@keyframes burnOut {
+  0%   { filter: none;                    opacity: 1; }
+  30%  { filter: sepia(1) saturate(5);   opacity: 0.8; }
+  60%  { filter: grayscale(0.5) blur(2px); opacity: 0.4; }
+  100% { filter: grayscale(1) blur(6px);  opacity: 0; }
+}
+
+.merge-pet-card.burning {
+  animation: burnOut 1.2s ease forwards;
+}
