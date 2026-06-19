@@ -101,6 +101,12 @@ function showToast(msg, duration = 2500) {
   el._timer = setTimeout(() => el.classList.remove("show"), duration);
 }
 
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = String(str ?? "");
+  return div.innerHTML;
+}
+
 function updateBalanceChips() {
   const glows = state.user?.balance_glows ?? "—";
   document.querySelectorAll(".balance-glows").forEach(el => el.textContent = `⚡ ${glows}`);
@@ -152,8 +158,8 @@ function renderWeightBar(weight) {
   const name = getWeightName(weight);
   const color = weight < 25 ? "var(--mythic)" :
                 weight < 40 ? "var(--rare)" :
-                weight > 75 ? "var(--legendary)" :
-                weight > 85 ? "var(--mythic)" : "var(--health-color)";
+                weight > 85 ? "var(--mythic)" :
+                weight > 75 ? "var(--legendary)" : "var(--health-color)";
   return `
     <div style="margin:12px 0 4px;display:flex;align-items:center;gap:8px">
       <span style="font-size:18px">${emoji}</span>
@@ -688,7 +694,7 @@ function renderChatBubble(msg) {
         line-height:1.5;
         border:${isUser ? "none" : "1px solid var(--border)"};
       ">
-        ${msg.text}
+        ${escapeHtml(msg.text)}
       </div>
     </div>
   `;

@@ -1,8 +1,8 @@
 // api/proxy.js — Vercel proxy для Glowmi
 // Проксирует запросы от Mini App на VPS
-// Решает проблему HTTPS (Vercel) → HTTP (VPS)
+// Решает проблему HTTPS (Vercel) → HTTP/HTTPS (VPS)
 
-const VPS_URL = process.env.VPS_URL || "http://147.45.162.38:8081";
+const VPS_URL = process.env.VPS_URL;
 
 export default async function handler(req, res) {
   // CORS
@@ -12,6 +12,11 @@ export default async function handler(req, res) {
 
   if (req.method === "OPTIONS") {
     return res.status(200).end();
+  }
+
+  if (!VPS_URL) {
+    console.error("VPS_URL is not set in environment variables");
+    return res.status(500).json({ error: "server_misconfigured", message: "VPS_URL not set" });
   }
 
   // Определяем путь — убираем /api/proxy и берём остаток
@@ -44,8 +49,7 @@ export default async function handler(req, res) {
     console.error("Proxy error:", error.message, "→", targetUrl);
     return res.status(502).json({
       error:   "proxy_error",
-      message: error.message,
-      target:  targetUrl,
+      message: "Upstream server unavailable",
     });
   }
 }
